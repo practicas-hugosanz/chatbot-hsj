@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Integración Chatbot</title>
+    <style>
+        body { font-family: sans-serif; background: #f0f2f5; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        .container { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); text-align: center; max-width: 500px; }
+        h1 { color: #004a99; }
+        p { color: #666; line-height: 1.6; }
+        .badge { background: #eef4ff; color: #004a99; padding: 0.5rem 1rem; border-radius: 20px; font-weight: bold; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="badge">Página de Ejemplo</div>
+        <h1>Hospital de Sant Joan</h1>
+        <p>Esta es una simulación de tu página web. El chatbot debería aparecer en la esquina inferior derecha en unos segundos.</p>
+        <p>Si no aparece, asegúrate de que el servidor de desarrollo está corriendo.</p>
+    </div>
+
+    <!-- SCRIPT DE INTEGRACIÓN -->
+    <script>
+    (function() {
+      // En este entorno de desarrollo, los archivos están en la raíz
+      const BASE_URL = '/'; 
+      
+      // Intentamos pillar la clave del entorno si existe
+      const API_KEY = 'TU_CLAVE_AQUI'; 
+
+      window.DISABLE_AUTO_INIT_CHAT = true;
+
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = BASE_URL + 'src/index.css'; // En desarrollo usamos la ruta de fuente
+      document.head.appendChild(link);
+
+      const script = document.createElement('script');
+      script.type = 'module';
+      script.src = BASE_URL + 'src/main.tsx'; // En desarrollo usamos el punto de entrada TSX
+      script.onload = function() {
+        // Esperamos un poco a que React se monte
+        setTimeout(() => {
+          if (window.initHospitalChat) {
+            window.initHospitalChat(API_KEY);
+          }
+        }, 500);
+      };
+      document.body.appendChild(script);
+    })();
+    </script>
+</body>
+</html>
